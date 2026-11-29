@@ -5,9 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Until Dawn (Remake) — Guia de Platina PT-BR</title>
 
-    <!-- ICON DA ABA DO NAVEGADOR: arquivo "Images/Icon.ico" (formato .ico, o mais compatível; se o arquivo não existir, o navegador usa o padrão) -->
-    <link rel="icon" type="image/x-icon" href="Images/Icon.ico" />
-    <link rel="shortcut icon" type="image/x-icon" href="Images/Icon.ico" />
+    <!-- ICON DA ABA DO NAVEGADOR: arquivo "Images/Icon.webp" (se o arquivo não existir, o navegador usa o padrão) -->
+    <link rel="icon" type="image/webp" href="Images/Icon.webp" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -498,7 +497,7 @@
       }
 
             /* ══ CAMINHOS — tokens de identidade (escopados em .cm-app; nada global) ══ */
-      .cm-app {
+      .cm-app, .cm-rotas {
         --bg: #0a0a0c;
         --panel: #100e0c;
         --panel-2: #1c1712;
@@ -910,9 +909,6 @@
       /* LOGO (Images/Logo.webp) */
       .hdr-logo { display: block; margin: 0 auto 14px; max-width: min(320px, 70%); max-height: 160px; width: auto; height: auto; filter: drop-shadow(0 0 10px rgba(125, 31, 40, 0.6)); }
 
-      /* Logo carregado => esconde o nome em texto (o alt do logo continua identificando o título) */
-      .hdr-title.tem-logo .hdr-title-texto { display: none; }
-
       /* IMAGENS DOS TÓPICOS (Images/IMAGENS/...) */
       .img-slot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 12px; padding: 12px; border: 1px dashed var(--amber); border-radius: 6px; text-align: center; color: var(--amber-bright);
         background: repeating-linear-gradient(135deg, rgba(227, 172, 95, 0.05) 0 10px, rgba(227, 172, 95, 0.02) 10px 20px); font-family: var(--fonte-mono); }
@@ -948,6 +944,46 @@
       @media (hover: none) and (pointer: coarse) {
         button, select, summary, .tab-btn, .col-btn { min-height: 40px; }
       }
+    
+      /* MAPA DE ESCOLHAS — botão "AMPLIAR" (tela cheia) */
+      .cm-header-actions { display: flex; gap: 6px; align-items: center; }
+      .cm-btn-full { color: var(--accent); border-color: rgba(227, 172, 95, 0.5); background: rgba(227, 172, 95, 0.1); white-space: nowrap; }
+      html.cm-lock, html.cm-lock body { overflow: hidden; }
+      .cm-app.cm-full {
+        position: fixed; inset: 0; z-index: 100000; box-sizing: border-box;
+        width: 100%; height: 100vh; height: 100dvh; min-height: 0; max-height: none;
+        border: 0; border-radius: 0;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+      /* em tela cheia o topo fica só com o capítulo e o botão de fechar: o resto da tela é o mapa */
+      .cm-app.cm-full .cm-header { flex-direction: row; align-items: center; padding: 6px 10px; gap: 8px; }
+      .cm-app.cm-full .cm-title, .cm-app.cm-full .cm-btn-reset, .cm-app.cm-full .cm-presets,
+      .cm-app.cm-full .cm-legend, .cm-app.cm-full .cm-hud { display: none !important; }
+      .cm-app.cm-full .cm-chapter-row { flex: 1; min-width: 0; order: 1; }
+      .cm-app.cm-full .cm-header-top { order: 2; flex: 0 0 auto; }
+      .cm-app.cm-full .cm-btn-full { padding: 8px 12px; font-size: 0.72rem; }
+      .cm-app.cm-full .cm-chapter-row select { padding: 8px 6px; }
+      .cm-app.cm-full .cm-zoom { bottom: 18px; right: 18px; gap: 6px; padding: 6px 8px; }
+      .cm-app.cm-full .cm-zoom-btn { width: 40px; height: 40px; font-size: 1.15rem; }
+      .cm-app.cm-full .cm-zoom-val { font-size: 0.75rem; min-width: 44px; }
+    
+      /* TROFÉUS POR ROTA (abaixo do mapa) */
+      .cm-rotas { margin-top: 18px; }
+      .cm-rotas-t { font-family: var(--mono); font-size: 0.78rem; font-weight: 400; letter-spacing: 0.16em; color: var(--accent); margin: 0 0 6px; }
+      .cm-rotas-n { font-size: 0.8rem; line-height: 1.55; color: var(--dim); margin: 0 0 12px; }
+      .cm-rota { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; }
+      .cm-rota[open] { border-color: var(--border-strong); }
+      .cm-rota > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--text); }
+      .cm-rota > summary::-webkit-details-marker { display: none; }
+      .cm-rota > summary::after { content: "▾"; margin-left: auto; color: var(--accent); transition: transform 0.15s; }
+      .cm-rota[open] > summary::after { transform: rotate(180deg); }
+      .cm-rota-n { color: var(--accent); font-size: 0.7rem; }
+      .cm-rota-body { padding: 2px 12px 12px; }
+      .cm-rota-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
+      .cm-rota-grid .cm-trophy { margin-top: 0; }
+      .cm-t-excl { font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.08em; padding: 1px 6px; border-radius: 999px; border: 1px solid rgba(79, 157, 110, 0.6); color: var(--ok); background: rgba(79, 157, 110, 0.12); }
+      .cm-rota-sub { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; color: var(--dim); margin: 14px 0 6px; }
+      .cm-rota-rep { font-size: 0.78rem; line-height: 1.6; color: var(--dim); margin: 0; }
     </style>
   </head>
   <body>
@@ -977,10 +1013,11 @@
     <div class="wrap">
       <!-- HEADER -->
       <div class="hdr">
+        <!-- LOGO: arquivo "Images/Logo.webp" (aparece no topo do cabeçalho; se não existir, some sozinho) -->
+        <img class="hdr-logo" src="Images/Logo.webp" alt="Until Dawn" onerror="this.style.display='none'" />
         <div class="hdr-emblem"><img class="ic" data-icon="pine-tree" src="Images/ICONS/pine-tree.webp" data-fb="https://api.iconify.design/game-icons/pine-tree.svg?color=%23948d7c" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb}else{this.style.display='none'}" /><img class="ic" data-icon="claw-slashes" src="Images/ICONS/claw-slashes.webp" data-fb="https://api.iconify.design/game-icons/claw-slashes.svg?color=%23b83b46" alt="" width="52" height="52" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb}else{this.style.display='none'}" /><img class="ic" data-icon="pine-tree" src="Images/ICONS/pine-tree.webp" data-fb="https://api.iconify.design/game-icons/pine-tree.svg?color=%23948d7c" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb}else{this.style.display='none'}" /></div>
         <div class="hdr-case">DOSSIÊ DE CASO <span>Nº 2024-BW</span> · MONTANHA BLACKWOOD</div>
-        <!-- LOGO: arquivo "Images/Logo.webp" — fica NO LUGAR do nome do jogo. Se o arquivo não existir, o nome em texto aparece no lugar. -->
-        <h1 class="hdr-title"><img class="hdr-logo" src="Images/Logo.webp" alt="Until Dawn" onload="this.parentNode.classList.add('tem-logo')" onerror="this.style.display='none'" /><span class="hdr-title-texto">Until Dawn</span></h1>
+        <h1 class="hdr-title">Until Dawn</h1>
         <div class="hdr-sub">REMAKE 2024 · GUIA DE PLATINA PT-BR</div>
         <div class="hdr-pills">
           <span class="pill" style="border-color: rgba(217,179,108,0.5); color: var(--gold)">TEM PLATINA</span>
@@ -1174,7 +1211,11 @@
               <h2 id="cm-title"></h2>
               <span id="cm-subtitle"></span>
             </div>
-            <button class="cm-btn cm-btn-reset" id="cm-reset" type="button">RESETAR</button>
+            <div class="cm-header-actions">
+              <!-- botão que amplia o mapa para a tela inteira (e volta) -->
+              <button class="cm-btn cm-btn-full" id="cm-full" type="button" aria-label="Ampliar o mapa em tela cheia">⤢ AMPLIAR</button>
+              <button class="cm-btn cm-btn-reset" id="cm-reset" type="button">RESETAR</button>
+            </div>
           </div>
           <div class="cm-presets" id="cm-presets"></div>
           <div class="cm-legend" id="cm-legend" hidden></div>
@@ -1214,6 +1255,9 @@
           </div>
         </div>
       </section>
+
+      <!-- TROFÉUS POR ROTA: um bloco expansível por rota, montado pelo script (CM_ROTAS) -->
+      <section class="cm-rotas" id="cm-rotas" aria-label="Troféus por rota"></section>
       <!-- ═════════════ FIM DO SISTEMA CAMINHOS ═════════════ -->
       </div>
       <!-- /caminhos -->
@@ -1232,7 +1276,7 @@
           <div class="alert-title" style="color: var(--blood-bright)"><img class="ic" data-icon="hazard-sign" src="Images/ICONS/hazard-sign.webp" data-fb="https://api.iconify.design/game-icons/hazard-sign.svg?color=%23b83b46" alt="" width="20" height="20" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb}else{this.style.display='none'}" /> PERDÍVEIS DE RISCO ALTO — EM ORDEM DE PERDA</div>
           <div class="alert-body">
             Aqui entram só os perdíveis em que errar é fácil e custa caro: janela estreita, vários capítulos em jogo ou
-            conflito com outro troféu. Os cards seguem a ordem em que você pode perdê-los, do Prólogo ao Capítulo 9.
+            conflito com outro troféu. Os cards seguem a ordem em que você pode perdê-los, do Prólogo ao Capítulo 9; a Premonição fica por último porque só vale depois de zerar o jogo.
             Toque em um card para abrir o passo a passo. Os troféus automáticos e os de baixo risco ficam só na aba Troféus.
           </div>
         </div>
@@ -1370,17 +1414,22 @@
         {"n": 15, "cap": "PRÓLOGO", "janela": "Prólogo (cervo) + 6 janelas até o Cap. 9", "desbloqueia": "Ao terminar o Capítulo 10", "porque": "São 7 pontos espalhados pelo jogo; qualquer animal ferido anula a passagem inteira.", "passos": [{"c": "PRÓLOGO", "t": "Não falhe o evento “Don’t Move” (não se mexer) com o cervo, no começo do jogo."}, {"c": "CAP 1 · CHRIS", "t": "No estande de tiro, atire só nos alvos — nunca no esquilo."}, {"c": "CAP 1", "t": "Na guerra de bolas de neve, não acerte o pássaro."}, {"c": "CAP 1", "t": "Ainda na guerra de bolas de neve, não jogue bola de neve nas árvores."}, {"c": "CAP 3 · MIKE", "t": "Console o cervo (“Comfort Deer”) em vez de matá-lo."}, {"c": "CAP 5 · MIKE", "t": "Na capela, não chute o lobo: deixe o cronômetro acabar e alimente-o com um osso do baú."}, {"c": "CAP 6 · MATT", "t": "Diante dos cervos, mantenha a calma e não ataque o cervo."}, {"c": "CAP 9 · MIKE", "t": "Mantenha o lobo vivo no sanatório: vença todos os QTEs, atire no barril (não nos Wendigos) ao fim da 1ª perseguição e barrique a sala na 2ª. O passo a passo está no card “O habilidoso cuidador lupino”."}, {"c": "CAP 10", "t": "O troféu só abre quando você termina o Capítulo 10."}], "aviso": null, "diverge": []},
         {"n": 25, "cap": "PRÓLOGO", "janela": "Terapia 1 (Prólogo) → Cap. 10", "desbloqueia": "Depois dos créditos do Cap. 10 (cena secreta com o Josh vivo)", "porque": "É calculado por um valor de relacionamento acumulado ao longo de várias sessões de terapia e diálogos. Uma análise diz que os requisitos exatos ainda são desconhecidos.", "passos": [{"c": "REQUISITO", "t": "Mantenha os oito amigos vivos até o fim — é a mesma passagem de “Que vivam todos”."}, {"c": "PRÓLOGO · TERAPIA 1", "t": "“It makes me happy” → “It’s peaceful” → “No, it would not” → “I’d be lonely”."}, {"c": "CAP 1 · TERAPIA 2", "t": "Men worry me → Planes scare me → I fear drowning → Snakes scare me → Knives are scary → Snakes scare me → Clowns scare me → Gore disgusts me → Snakes scare me → Gore disgusts me → Clowns scare me → Gore disgusts me → Storms scare me."}, {"c": "CAP 2 · TERAPIA 3", "t": "“Yes, I do” → “I value Loyalty” → “I value Loyalty”."}, {"c": "CAP 3 · TERAPIA 4", "t": "I prefer Sam → I prefer Matt → I prefer Chris → I prefer Jessica → I prefer Emily → I prefer Ashley → I dislike Josh."}, {"c": "CAP 4 · CHRIS", "t": "Na armadilha da serra, siga o que uma análise fez: diálogo “Save Josh: I’m sorry Ashley” e depois mova a alavanca em direção ao Josh (ele não morre aqui). Veja a divergência abaixo."}, {"c": "CAP 4 · TERAPIA 5", "t": "“No, it’s not” → “What do you want?” → “You’re freaking me out” → “You don’t exist”."}, {"c": "CAP 5 · SAM", "t": "Se você usar o vaso contra o psicopata (troféu “O caminho do psicopata”), uma análise sai para o menu principal e continua logo depois de o troféu aparecer, porque o arremesso prejudica a relação entre Josh e Sam."}, {"c": "CAP 5 E 6 · TERAPIAS 6 E 7", "t": "Só assista às cenas — não há escolhas."}, {"c": "CAP 7 · CHRIS", "t": "Ao lidar com o Josh no galpão, uma análise manda sempre escolher as opções “boas”; outra análise registrou outras escolhas. Veja a divergência abaixo."}, {"c": "CAP 8 · TERAPIA 8", "t": "“They hurt me.” → “I’m so sorry”."}, {"c": "CAP 10 · SAM", "t": "Pegue a Pista das Gêmeas 20 — Diário rabiscado (coletável nº 121). É obrigatório aqui e proibido nas passagens em que o Josh deve morrer."}, {"c": "APÓS OS CRÉDITOS", "t": "O troféu aparece depois dos créditos, na cena secreta com o Josh vivo."}], "aviso": "Os textos das respostas de terapia estão em inglês, como nos guias; no jogo em PT-BR escolha a opção equivalente. É o troféu com mais relatos de bug mesmo seguindo tudo certo.", "diverge": ["Cap. 4, armadilha da serra: uma análise descreve a escolha de duas formas — “escolha a Ashley para morrer (ela não morre aqui)” na seção do Josh e “salve a Ashley em vez do Josh” na lista de manter todos vivos. Outra análise usou o diálogo “Save Josh: I’m sorry Ashley” e moveu a alavanca em direção ao Josh. Os passos seguem outra análise, a única passagem documentada que terminou com o troféu.", "Terapia 2, 9ª resposta: uma análise diz “Spiders are creepy”; outra análise usou “Snakes scare me”.", "Cap. 7 (Chris): uma análise diz para sempre escolher as opções boas com o Josh. No trecho, outra análise registrou “Scold: You deserve this”, “Skeptical: Something feels wrong”, “Defensive: You’re the coward” e “Disarm Mike”. As análises não detalham a quem cada fala se dirige."]},
         {"n": 5, "cap": "CAPÍTULO 1", "janela": "Cap. 1 (primeira escolha) → Cap. 10", "desbloqueia": "Ao terminar o Capítulo 10", "porque": "Exige dezenas de escolhas e QTEs certos em dez capítulos; um erro invalida a passagem. Sem save manual e sem seleção de capítulo na 1ª partida.", "passos": [{"c": "CAP 1 · SAM", "t": "Feche a mochila no banco (“Close Bag”) em vez de atender o telefone."}, {"c": "CAP 1 · CHRIS", "t": "No estande de tiro, não atire no esquilo."}, {"c": "CAP 1 · ASHLEY", "t": "Incentive o Matt a olhar pelo telescópio (“Encourage: Take a look”)."}, {"c": "CAP 1", "t": "Na guerra de bolas de neve, não acerte o pássaro."}, {"c": "CAP 2 · MATT", "t": "Não parta para cima do Mike: confronte-o (“Challenge”) e peça desculpas logo em seguida (“Apologize”). Com a Jess, escolha as opções de provocar."}, {"c": "CAP 2 · MIKE", "t": "Seja heróico e pule para ajudar a Jess (“Heroic: I’ll jump down!”)."}, {"c": "CAP 2 · SAM", "t": "No porão com o Josh, pegue o taco de beisebol do armário; ao religar a energia, passe o QTE do “toca aqui”."}, {"c": "CAP 3 · MIKE", "t": "Não assuste a Jess com a máscara de gás, console o cervo, ajude-a quando ela cair e acenda a lareira da cabana antes de qualquer outra coisa."}, {"c": "CAP 4 · MIKE", "t": "No resgate da Jessica, escolha sempre o caminho “Risk” e não falhe nenhum QTE."}, {"c": "CAP 4 · CHRIS", "t": "Na armadilha da serra, veja a divergência abaixo — as análises descrevem a escolha de formas diferentes."}, {"c": "CAP 5 · MIKE", "t": "Não chute o lobo na capela."}, {"c": "CAP 5 · MIKE", "t": "Engenhoca da mão que acena: uma análise manda não interagir; veja a divergência abaixo."}, {"c": "CAP 5 · MATT", "t": "No teleférico, concorde com o plano do rádio (“Agree: We need that radio”)."}, {"c": "CAP 5 · SAM", "t": "Na fuga do psicopata, uma análise passa todos os QTEs (correr, pular, correr, forçar a porta) e esconde-se no fim. Outra análise descreve outra sequência — veja a divergência abaixo."}, {"c": "CAP 6 · MATT E EMILY", "t": "Mantenha a calma com os cervos e não os machuque."}, {"c": "CAP 6 · EMILY", "t": "Pistola sinalizadora na torre: uma análise manda entregá-la ao Matt; outra análise ficou com ela. Veja a divergência abaixo e o card “Só respira”."}, {"c": "CAP 6 · MATT", "t": "Pule para a segurança na primeira oportunidade quando a torre desabar."}, {"c": "CAP 6 · ASHLEY", "t": "Siga o Chris (“Follow Chris”) em vez de investigar o movimento."}, {"c": "CAP 6 · ASHLEY", "t": "Tesoura: só dá para pegá-la depois da Pista Mystery Man 19 (Catálogo de lâmpadas), virando à direita ao entrar na sala seguinte. Uma análise manda usá-la no psicopata; outra análise manda não usar. Veja a divergência abaixo."}, {"c": "CAP 6 · CHRIS", "t": "No fim do capítulo, não atire em ninguém: pode mirar na Ashley, mas deixe o cronômetro esgotar."}, {"c": "CAP 7 · EMILY", "t": "Na mina, não acenda o fogo quando for perseguida."}, {"c": "CAP 7 · CHRIS", "t": "Desarme o Mike quando ele ameaçar o Josh (“Disarm Mike”)."}, {"c": "CAP 8 · CHRIS", "t": "Atire no Wendigo a cada oportunidade."}, {"c": "CAP 8 · MIKE", "t": "Não atire na Emily (talvez você nem chegue a essa cena se ela não for mordida antes)."}, {"c": "CAP 9 · MIKE", "t": "Vença todos os QTEs do sanatório para salvar o lobo; atire no barril (não nos Wendigos) no fim da 1ª perseguição e barrique a sala na 2ª."}, {"c": "CAP 9 · ASHLEY", "t": "Fique com o Chris quando houver a opção. Investigue o ruído, mas NÃO abra o alçapão — só passe por ele."}, {"c": "CAP 10 · SAM", "t": "Pegue a Pista das Gêmeas 20 (Diário rabiscado, nº 121)."}, {"c": "CAP 10 · MATT", "t": "Esconda-se junto com a Jessica; não falhe o “Don’t Move” e esconda-se junto de novo."}, {"c": "CAP 10 · SAM", "t": "Quando puder salvar o Mike ou correr para o interruptor, salve o Mike; no resto, escolha “Hide” sempre que possível."}], "aviso": "Incompatível com “O pesadelo de Ash”, “Não deixa entrar!”, “Este É o fim” e “Só os outros sobreviveram”, que exigem mortes — esses ficam para passagens de reforço.", "diverge": ["Cap. 3: uma análise diz para não assustar a Jess com a máscara de gás; outra análise escolheu “Show: Check out this mask”. As análises não dizem se é a mesma cena.", "Cap. 4, serra: uma análise diz “salve a Ashley em vez do Josh” aqui e “escolha a Ashley para morrer” na seção do Josh; outra análise usou “Save Josh: I’m sorry Ashley” e moveu a alavanca em direção ao Josh. Os dois a mantiveram viva e o Josh vivo.", "Cap. 5, engenhoca da mão: uma análise manda não interagir; outra análise interagiu (“Open Bear Trap” ×2 e “Amputate Fingers”) e mesmo assim obteve “Que vivam todos” e “Um sobrevivente americano no Canadá” na mesma passagem.", "Cap. 5, fuga da Sam: uma análise lista jogar o vaso, pular a cama, QTE, esconder, falhar um QTE, completar o QTE, forçar a porta, QTE e esconder no fim; outra análise manda passar todos os QTEs (Run → Jump → Run → Force → Hide).", "Cap. 6, pistola sinalizadora: uma análise lista “dê a pistola ao Matt” aqui, mas em “Só respira” aceita as duas rotas; outra análise ficou com ela (“Keep Flare Gun”).", "Cap. 6, tesoura: uma análise manda apunhalar o psicopata; outra análise manda não usar a tesoura no fim do capítulo."]},
-        {"n": 21, "cap": "CAPÍTULO 1", "janela": "Cap. 1 (telescópio) → Cap. 2 (discussão no chalé)", "desbloqueia": "Ao fim da cena da discussão no chalé (Cap. 2)", "porque": "Duas janelas curtas em capítulos seguidos; não aparece nenhum aviso se você errar a primeira.", "passos": [{"c": "CAP 1 · ASHLEY", "t": "Incentive o Matt a olhar pelo telescópio (“Encourage: Take a look”)."}, {"c": "CAP 2 · MATT", "t": "Quando puder confrontar o Mike (“Challenge: I saw you and Em”), faça-o e, logo depois, peça desculpas (“Apologize: I overreacted”)."}, {"c": "CAP 2 · MATT", "t": "Quando Jess e Emily discutirem, o Matt tem duas intervenções. Uma análise escolheu a opção provocadora nas duas (“That’s uncalled for, Jess” e “Shut your mouth, Jess”) e o troféu abriu logo em seguida."}], "aviso": "Se errar, o reforço é pela seleção de capítulo: jogue do Cap. 1 ao Cap. 2 numa tacada só.", "diverge": ["Na descrição deste troféu uma análise diz para “defuse both times” (apaziguar nas duas vezes), mas na lista de “Que vivam todos” ele manda o Matt provocar a Jess. Outra análise provocou e obteve o troféu."]},
+        {"n": 21, "cap": "CAPÍTULO 1", "janela": "Cap. 1 (telescópio) → Cap. 2 (discussão no chalé)", "desbloqueia": "Ao fim da cena da discussão no chalé (Cap. 2)", "porque": "Duas janelas curtas em capítulos seguidos; não aparece nenhum aviso se você errar a primeira.", "passos": [{"c": "CAP 1 · ASHLEY", "t": "Incentive o Matt a olhar pelo telescópio (“Encourage: Take a look”)."}, {"c": "CAP 2 · MATT", "t": "Quando puder confrontar o Mike (“Challenge: I saw you and Em”), faça-o e, logo depois, peça desculpas (“Apologize: I overreacted”)."}, {"c": "CAP 2 · MATT", "t": "Quando Jess e Emily discutirem, o Matt tem duas intervenções: provoque a Jess (“That’s uncalled for, Jess” e “Shut your mouth, Jess”) ou apazigue a Emily (“Defuse”). Qualquer uma das duas mantém a discussão e o troféu abre logo em seguida."}], "aviso": "Se errar, o reforço é pela seleção de capítulo: jogue do Cap. 1 ao Cap. 2 numa tacada só.", "diverge": ["Provocar ou apaziguar: uma análise diz para apaziguar nas duas vezes, a lista de “Que vivam todos” usa provocar, e uma terceira análise diz que as duas opções valem. Se a discussão não continuar, refaça pela seleção de capítulo."]},
+        {"n": 19, "cap": "CAPÍTULO 2", "janela": "Cap. 2 (Mike e Jessica, ao pé da escada)", "desbloqueia": "Na hora, ao tirar a selfie ruim", "porque": "É uma cena curta e fácil de passar sem perceber; se a selfie sair boa, o troféu não abre.", "passos": [{"c": "CAP 2 · MIKE", "t": "Depois de pegar o Totem de Perigo 1 na passarela à esquerda da escada, desça até o pé da escada: a Jessica sai do chalé e pede uma selfie."}, {"c": "CAP 2 · MIKE", "t": "Mire para longe dos dois (a árvore, o céu, qualquer coisa que não seja vocês) com o analógico direito e tire a foto com R2. Os dois ficam fora do quadro, a Jessica reclama da foto depois e o troféu abre."}], "aviso": "Se a selfie sair boa, refaça pela seleção de capítulo (Cap. 2).", "diverge": []},
         {"n": 18, "cap": "CAPÍTULO 4", "janela": "Cap. 4 (resgate da Jessica)", "desbloqueia": "No Cap. 9, na cena em que a Jess veste o casaco", "porque": "Um único QTE errado ou um caminho seguro escolhido invalida; você só descobre no Cap. 9.", "passos": [{"c": "CAP 4 · MIKE", "t": "Passe TODOS os QTEs da seção."}, {"c": "CAP 4 · MIKE", "t": "Em toda bifurcação, escolha o caminho “Risk” (“Risk: Shortcut”, “Jump Down”, “Risk: Slide Down”)."}, {"c": "CAP 4 · MIKE", "t": "Nas minas, continue passando os QTEs: atire na figura acima de você e depois no homem."}, {"c": "CAP 4 · MIKE", "t": "Teste de uma análise: se a Jessica conseguir falar antes de cair no elevador, você fez tudo certo."}, {"c": "CAP 9 · MIKE", "t": "O troféu abre depois da cena em que a Jess coloca o casaco."}], "aviso": "Incompatível com “Este É o fim”, que pede a morte da Jessica na primeira oportunidade.", "diverge": []},
         {"n": 4, "cap": "CAPÍTULO 4", "janela": "Cap. 4 (1ª morte possível) → Cap. 10", "desbloqueia": "Ao terminar o Capítulo 10", "porque": "Mutuamente exclusivo com “Que vivam todos”; exige uma passagem dedicada em que os oito morrem, na primeira oportunidade de cada um.", "passos": [{"c": "RECOMENDAÇÃO", "t": "Faça numa passagem separada (mude de slot ou sobrescreva o save), matando cada personagem na primeira oportunidade."}, {"c": "CAP 4 · MIKE", "t": "Jessica: escolha caminhos seguros demais e/ou falhe QTEs nos caminhos rápidos — ela morre nas minas depois."}, {"c": "CAP 6 · MATT", "t": "Matt: ataque o cervo quando estiver cercado. Se perder, deixe a torre desabar tentando salvar a Emily duas vezes; o Wendigo o mata depois."}, {"c": "CAP 6 · CHRIS", "t": "Chris (parte 1): tente atirar na Ashley — ela não abrirá a porta para ele no Cap. 8."}, {"c": "CAP 8 · EMILY", "t": "Emily: não puxe a alavanca do elevador a tempo; ou falhe o QTE ao sair das minas; ou falhe o QTE do triturador; ou atire nela como Mike no chalé."}, {"c": "CAP 8 · CHRIS", "t": "Chris (parte 2): falhe o QTE do Wendigo ao voltar do Josh, ou deixe a Ashley não abrir a porta."}, {"c": "CAP 9 · ASHLEY", "t": "Ashley: investigue o ruído e abra o alçapão. O Chris pode morrer no mesmo ponto, conforme suas escolhas."}, {"c": "CAP 10 · JOSH", "t": "Josh: NÃO pegue o Diário rabiscado (nº 121); ele morre arrastado na água."}, {"c": "CAP 10 · MATT E JESS", "t": "Corra em vez de se esconder do Wendigo (ambos morrem). Se se esconder, falhe o QTE (ambos morrem). Se ainda estiverem juntos depois, abandone a Jessica; falhe o QTE e o Matt morre."}, {"c": "CAP 10 · CHALÉ", "t": "Falhe o 1º “Don’t Move” da Sam e passe o 2º; sem agir, a Emily morre. Passe outro “Don’t Move”; sem agir, a Sam morre e o Mike se sacrifica. Na escolha entre correr ao interruptor ou salvar a Ashley, não faça nada."}, {"c": "ATALHO · ANÁLISE", "t": "Em uma análise o troféu saiu recarregando o Cap. 10 logo depois da passagem de “Só os outros sobreviveram”: sem pegar o diário, com Matt e Jess deixando o tempo esgotar e a Sam falhando o “Don’t Move” duas vezes."}, {"c": "CONFIGURAÇÃO", "t": "Desligue “Auto-Succeed Don’t Move” nas configurações antes de falhar esses eventos."}], "aviso": "Em passagens de reforço pela seleção de capítulo, jogue do primeiro capítulo necessário até o último numa tacada só.", "diverge": []},
-        {"n": 9, "cap": "CAPÍTULO 5", "janela": "Cap. 5 (corredor do sanatório, antes da capela)", "desbloqueia": "Na hora, ao amputar os dedos", "porque": "Muita gente corta os dedos de cara; só abre depois de tentar abrir a armadilha duas vezes. Há conflito de instruções entre as análises.", "passos": [{"c": "CAP 5 · MIKE", "t": "No corredor do sanatório, interaja com a engenhoca da mão que acena — essa parte não dá para pular."}, {"c": "CAP 5 · MIKE", "t": "Tente abrir a armadilha de urso duas vezes (“Open Bear Trap” ×2)."}, {"c": "CAP 5 · MIKE", "t": "Só então escolha amputar os dedos com o facão quebrado (“Amputate Fingers”) — o troféu abre aí. Não corte logo de cara."}], "aviso": null, "diverge": ["Uma análise manda NÃO interagir com a engenhoca em “Que vivam todos” e em “Um sobrevivente americano no Canadá”. Outra análise interagiu e obteve os dois mesmo assim. Alternativa conservadora, a partir do passo de limpeza de uma análise: fazer este troféu numa passagem de reforço pela seleção de capítulo (Cap. 5)."]},
+        {"n": 9, "cap": "CAPÍTULO 5", "janela": "Cap. 5 (corredor do sanatório, antes da capela)", "desbloqueia": "Na hora, ao amputar os dedos", "porque": "Muita gente corta os dedos de cara; só abre depois de tentar abrir a armadilha duas vezes. Há conflito de instruções entre as análises.", "passos": [{"c": "CAP 5 · MIKE", "t": "No corredor do sanatório o Mike pega um facão; ao lado há uma caixa com um braço decepado (a “mão que acena”). Interaja com o braço: é ele que dispara a armadilha de urso — essa parte não dá para pular."}, {"c": "CAP 5 · MIKE", "t": "Tente abrir a armadilha de urso duas vezes (“Open Bear Trap” ×2)."}, {"c": "CAP 5 · MIKE", "t": "Só então escolha amputar os dedos com o facão quebrado (“Amputate Fingers”) — o troféu abre aí. Não corte logo de cara."}], "aviso": null, "diverge": ["Uma análise manda NÃO interagir com a engenhoca em “Que vivam todos” e em “Um sobrevivente americano no Canadá”. Outra análise interagiu e obteve os dois mesmo assim. Alternativa conservadora, a partir do passo de limpeza de uma análise: fazer este troféu numa passagem de reforço pela seleção de capítulo (Cap. 5)."]},
         {"n": 2, "cap": "CAPÍTULO 5", "janela": "Cap. 5 (capela) → Cap. 9 (sanatório)", "desbloqueia": "No fim do Capítulo 9 (uma análise o registra logo após barricar a sala)", "porque": "Um QTE falho ou um passo errado em qualquer ponto mata o lobo — e isso também trava “Condado de Blackwood” e “Um sobrevivente americano no Canadá”.", "passos": [{"c": "CAP 5 · MIKE", "t": "Ao entrar na capela, não chute o lobo. Depois de usar o cartão-chave pela segunda vez, deixe o cronômetro acabar."}, {"c": "CAP 5 · MIKE", "t": "Pegue um osso no baú à direita (atrás da Pista Mystery Man 12 — Caixa de charutos) e dê ao lobo."}, {"c": "CAP 9 · MIKE", "t": "No sanatório, vença TODOS os QTEs: uma falha mata o lobo."}, {"c": "CAP 9 · MIKE", "t": "1ª perseguição: deixe o primeiro cronômetro esgotar sem atirar; atire no Wendigo; vá para a esquerda; atire 6 vezes no Wendigo; ao chutar o barril, atire no barril."}, {"c": "CAP 9 · MIKE", "t": "Na sala seguinte, atire na porta e BARRIQUE — obrigatório, ou o lobo morre."}, {"c": "CAP 9 · MIKE", "t": "Depois da barricada, atire nos Wendigos (não nos barris, por enquanto)."}], "aviso": null, "diverge": []},
-        {"n": 8, "cap": "CAPÍTULO 5", "janela": "Cap. 5 (perseguição da Sam) ou Cap. 6 (Ashley)", "desbloqueia": "Na hora, ao atingir o psicopata", "porque": "Tem um efeito colateral na relação Josh–Sam, que pesa em “Precisamos falar sobre o Josh”.", "passos": [{"c": "CAP 5 · SAM", "t": "No começo da perseguição, jogue o vaso no psicopata (“Throw Vase”) — o troféu abre na hora."}, {"c": "CAP 5 · SAM", "t": "Outra chance: no porão, logo depois do momento do vaso, usando o taco de beisebol."}, {"c": "CAP 6 · ASHLEY", "t": "Terceira chance: pegue a tesoura (só depois da Pista Mystery Man 19) e use-a contra o psicopata."}, {"c": "CUIDADO · ANÁLISE", "t": "Jogar o vaso prejudica a relação entre Josh e Sam. Uma análise sai para o menu principal e continua logo depois de o troféu aparecer."}], "aviso": null, "diverge": ["Tesoura: uma análise manda apunhalar o psicopata (também na lista de “Que vivam todos”); outra análise manda não usar a tesoura no fim do Cap. 6 e obteve o troféu pelo vaso."]},
-        {"n": 26, "cap": "CAPÍTULO 6", "janela": "Cap. 6 (torre) → Cap. 8 (linha de montagem)", "desbloqueia": "Na hora, ao acertar o Wendigo", "porque": "Depende de ficar com a pistola sinalizadora no Cap. 6 e de passar os QTEs do Cap. 8.", "passos": [{"c": "CAP 6 · EMILY", "t": "No alto da torre, pegue a pistola sinalizadora da caixa vermelha e fique com ela (“Keep Flare Gun”)."}, {"c": "CAP 8 · EMILY", "t": "Passe todos os QTEs; escolha “Go Left”, fique na linha de montagem (“Stay On”, sem pular) e atire no Wendigo."}, {"c": "ALTERNATIVA", "t": "Se entregar a pistola ao Matt, a chance de usá-la vem no Cap. 10, nas minas."}, {"c": "DICA · ANÁLISE", "t": "Logo depois do troféu, “Sair para o menu principal” → “Continuar”; depois refaça o trecho e falhe 2 QTEs (barris e elevador) para a Emily ser mordida. Uma análise diz que, sem a mordida, você talvez não chegue à cena do tapa em “Doeu!”."}], "aviso": null, "diverge": []},
-        {"n": 10, "cap": "CAPÍTULO 6", "janela": "Cap. 6 (fim) → Cap. 8 (porta do chalé)", "desbloqueia": "No Cap. 8, quando o Chris chega ao chalé", "porque": "Exige que o Chris morra — incompatível com “Que vivam todos”; precisa de reforço dedicado.", "passos": [{"c": "CAP 6 · CHRIS", "t": "No fim do capítulo, atire na Ashley (“Shoot Ashley”)."}, {"c": "CAP 8 · CHRIS", "t": "Procure o Josh com o estranho e atire nos Wendigos a cada chance (uma análise: “Suggest: I’ll cover the door”)."}, {"c": "CAP 8 · CHRIS", "t": "Ao voltar ao chalé, a Ashley hesita e não abre a porta a tempo — o troféu abre aí."}], "aviso": "Jogue do Cap. 6 ao Cap. 8 numa tacada só. Uma análise fez isso já como parte da passagem de “Só os outros sobreviveram”.", "diverge": []},
+        {"n": 8, "cap": "CAPÍTULO 5", "janela": "Cap. 5 (perseguição da Sam) ou Cap. 6 (Ashley)", "desbloqueia": "Na hora, ao atingir o psicopata", "porque": "Tem um efeito colateral na relação Josh–Sam, que pesa em “Precisamos falar sobre o Josh”.", "passos": [{"c": "CAP 5 · SAM", "t": "No começo da perseguição, jogue o vaso no psicopata (“Throw Vase”) — o troféu abre na hora."}, {"c": "CAP 5 · SAM", "t": "Outra chance: no porão, logo depois do momento do vaso, usando o taco de beisebol."}, {"c": "CAP 6 · ASHLEY", "t": "Terceira chance: pegue a tesoura (só depois da Pista Mystery Man 19) e use-a contra o psicopata."}, {"c": "CUIDADO · ANÁLISE", "t": "Jogar o vaso prejudica a relação entre Josh e Sam. Uma análise sai para o menu principal e continua logo depois de o troféu aparecer."}], "aviso": null, "diverge": ["Tesoura: uma análise manda apunhalar o psicopata (também na lista de “Que vivam todos”); outra análise manda não usar a tesoura no fim do Cap. 6 e obteve o troféu pelo vaso.", "Taco de beisebol: uma análise lista o porão com o taco como outra chance; outra diz que o taco, mesmo usado na perseguição, não conta para nenhum troféu (só ajuda a escapar). Nessa análise as chances que contam são duas: o vaso (Cap. 5) e a tesoura (Cap. 6)."]},
+        {"n": 16, "cap": "CAPÍTULO 5", "janela": "Cap. 1 (esquilo) → Cap. 5 (perseguição da Sam)", "desbloqueia": "Ao escapar do psicopata, no fim da perseguição (Cap. 5)", "porque": "Começa no Cap. 1: se o Chris atirar no esquilo, a Sam perde a chance de escapar. A perseguição ainda tem QTEs e um “Don’t Move” em sequência.", "passos": [{"c": "CAP 1 · CHRIS", "t": "No estande de tiro, não atire no esquilo."}, {"c": "CAP 5 · SAM", "t": "No cinema, escolha correr (“Run”). Jogar o vaso (“Throw Vase”) também faz a Sam escapar e abre “O caminho do psicopata”, mas prejudica a relação entre Josh e Sam."}, {"c": "CAP 5 · SAM", "t": "A sequência mais fácil, na ordem: pular (“Jump”), correr (“Run”), forçar ou puxar (“Force” ou “Pull”) e esconder-se (“Hide”)."}, {"c": "CAP 5 · SAM", "t": "Passe todos os QTEs e o “Don’t Move” da perseguição. No fim a Sam escapa e o troféu abre."}], "aviso": "Escapar do psicopata também libera o Globo de Neve do Cap. 7 (“Festival de solidão”). Se pegou o taco no Cap. 2, pode usá-lo na perseguição: não conta para troféu, mas ajuda a escapar.", "diverge": ["É a sequência mais fácil, não a única: pode haver outras escolhas que também levam à fuga."]},
+        {"n": 26, "cap": "CAPÍTULO 6", "janela": "Cap. 6 (torre) → Cap. 8 (linha de montagem)", "desbloqueia": "Na hora, ao acertar o Wendigo", "porque": "Depende de ficar com a pistola sinalizadora no Cap. 6 e de passar os QTEs do Cap. 8. Se a Emily usar a pistola, ela não é mordida e “Doeu!” fica bloqueado.", "passos": [{"c": "CAP 6 · EMILY", "t": "No alto da torre, pegue a pistola sinalizadora da caixa vermelha e fique com ela (“Keep Flare Gun”)."}, {"c": "CAP 8 · EMILY", "t": "Passe todos os QTEs; escolha “Go Left”, fique na linha de montagem (“Stay On”, sem pular) e atire no Wendigo."}, {"c": "ALTERNATIVA", "t": "Se a Emily não usar a pistola: o Matt precisa ter discordado do plano da Emily no Cap. 5 (senão usa a pistola na hora), receber a pistola dela (“Give”) no Cap. 6 e, quando a torre desabar, escolher “Save Emily” duas vezes. Ele usa a pistola logo depois e o troféu abre."}, {"c": "DICA · ANÁLISE", "t": "Logo depois do troféu, “Sair para o menu principal” → “Continuar”; depois refaça o trecho e falhe 2 QTEs (barris e elevador) para a Emily ser mordida. Uma análise diz que, sem a mordida, você talvez não chegue à cena do tapa em “Doeu!”."}], "aviso": null, "diverge": ["Quando o Matt usa a pistola: uma análise diz que é logo depois de salvar a Emily duas vezes na queda da torre (Cap. 6); outra diz que a chance vem no Cap. 10, nas minas."]},
+        {"n": 10, "cap": "CAPÍTULO 6", "janela": "Cap. 6 (fim) → Cap. 8 (porta do chalé)", "desbloqueia": "No Cap. 8, quando o Chris chega ao chalé", "porque": "Exige que o Chris morra — incompatível com “Que vivam todos”; precisa de reforço dedicado.", "passos": [{"c": "CAP 6 · CHRIS", "t": "No fim do capítulo, atire na Ashley (“Shoot Ashley”)."}, {"c": "CAP 8 · CHRIS", "t": "Na floresta, rumo ao chalé, acerte todos os QTEs. Pode atirar nos Wendigos ou nos barris explosivos, tanto faz (uma análise: “Suggest: I’ll cover the door”)."}, {"c": "CAP 8 · CHRIS", "t": "Ao voltar ao chalé, a Ashley hesita e não abre a porta a tempo — o troféu abre aí."}], "aviso": "Jogue do Cap. 6 ao Cap. 8 numa tacada só. Uma análise fez isso já como parte da passagem de “Só os outros sobreviveram”.", "diverge": []},
+        {"n": 20, "cap": "CAPÍTULO 8", "janela": "Cap. 6 (pistola) → Cap. 8 (minas e porão do chalé)", "desbloqueia": "Na hora, quando a Emily dá o tapa na Ashley", "porque": "São três condições em sequência no Cap. 8, e a pistola sinalizadora é a mesma de “Só respira”: se a Emily a usar, não é mordida e o troféu não abre.", "passos": [{"c": "CAP 6 · EMILY", "t": "Se ficar com a pistola sinalizadora, não a use no Cap. 8: com a pistola usada a Emily não é mordida. Entregar a pistola ao Matt também resolve."}, {"c": "CAP 8 · EMILY", "t": "Na fuga pelas minas, deixe a Emily ser mordida: ela cai, rola colina abaixo e o cenário termina."}, {"c": "CAP 8 · MIKE", "t": "No porão do chalé, o Mike aponta a arma para a Emily: não atire."}, {"c": "CAP 8 · ASHLEY", "t": "Depois de ler o livro sobre a mesa, escolha tranquilizar (“Reassure”) e contar a verdade a todos. A Emily dá um tapa na Ashley e o troféu abre na hora."}], "aviso": "Para ter “Só respira” e “Doeu!” na mesma passagem, veja a dica do card de “Só respira” (sair para o menu e refazer o trecho falhando os QTEs).", "diverge": []},
         {"n": 11, "cap": "CAPÍTULO 8", "janela": "Cap. 8 (ou Cap. 6) → Cap. 10", "desbloqueia": "Ao terminar o Capítulo 10", "porque": "Exige que seis dos oito morram e só Matt e Jessica vivam, tudo numa única sessão de jogo.", "passos": [{"c": "ANTES", "t": "Termine a passagem em que todos vivem e faça backup do save. Depois rejogue pela seleção de capítulo: uma análise, a partir do Cap. 8; outra análise, a partir do Cap. 6."}, {"c": "CAP 8 · CHRIS", "t": "Chris precisa morrer (por exemplo, a Ashley não abrir a porta, por você ter atirado nela no Cap. 6)."}, {"c": "CAP 8 · EMILY", "t": "Emily precisa morrer: não puxe a alavanca do elevador e falhe os QTEs."}, {"c": "CAP 9 · ASHLEY", "t": "Ashley precisa morrer no alçapão: investigue a voz e abra-o."}, {"c": "CAP 10 · JOSH", "t": "Josh precisa morrer pelo Wendigo: NÃO pegue o Diário rabiscado (nº 121)."}, {"c": "CAP 10 · MATT E JESS", "t": "Eles precisam sobreviver: passe os QTEs e esconda-se junto com a Jessica."}, {"c": "CAP 10 · CHALÉ", "t": "Sam e Mike precisam morrer: falhe os “Don’t Move” da Sam (duas vezes, em uma análise)."}, {"c": "CONFIGURAÇÃO", "t": "Desligue “Auto-Succeed Don’t Move” antes de falhar esses eventos."}, {"c": "REGRA", "t": "Faça tudo numa única sessão de jogo — não feche o jogo no meio."}], "aviso": null, "diverge": ["Ponto de partida do reforço: uma análise recomenda o Cap. 8; outra análise recomeça no Cap. 6 (aproveitando para obter “O pesadelo de Ash”)."]},
         {"n": 17, "cap": "CAPÍTULO 9", "janela": "Cap. 9 (sanatório)", "desbloqueia": "Quando o jogo troca para a Ashley", "porque": "Depende do lobo vivo, de nenhum QTE falho e de atirar nos barris no momento certo.", "passos": [{"c": "CAP 9 · MIKE", "t": "Mantenha o lobo vivo (veja o card “O habilidoso cuidador lupino”)."}, {"c": "CAP 9 · MIKE", "t": "Não falhe nenhum QTE durante todo o sanatório."}, {"c": "CAP 9 · MIKE", "t": "No fim da fuga, atire nos barris para explodir o sanatório."}, {"c": "CAP 9", "t": "O troféu abre assim que você troca para a Ashley."}], "aviso": null, "diverge": ["Uma análise também lista “não interagir com a engenhoca da mão” (Cap. 5) como requisito; outra análise interagiu e obteve este troféu mesmo assim. Veja o card “Que decepção”."]},
-        {"n": 12, "cap": "CAPÍTULO 9", "janela": "Cap. 9 (minas, com a Ashley ou o Chris)", "desbloqueia": "Na hora, ao abrir o alçapão", "porque": "Uma única escolha numa cena só — e é o oposto do que a passagem de “Que vivam todos” exige.", "passos": [{"c": "CAP 9 · ASHLEY", "t": "Ao entrar nas minas, você ouve um barulho: escolha investigar a voz (“Investigate Voice”) em vez de voltar ao grupo."}, {"c": "CAP 9 · ASHLEY", "t": "Siga o caminho até o cruzamento e vire à direita para achar o alçapão."}, {"c": "CAP 9 · ASHLEY", "t": "Interaja com o alçapão para abri-lo — o troféu abre na hora."}], "aviso": "Na passagem de “Que vivam todos”, faça o contrário: investigue a voz, mas passe pelo alçapão sem abrir (a Ashley morre se abrir). Uma análise diz “Ashley ou Chris”, conforme quem você controla nesse trecho.", "diverge": []}
+        {"n": 14, "cap": "CAPÍTULO 9", "janela": "Cap. 9 (sanatório, ala psiquiátrica)", "desbloqueia": "Na hora, ao pegar o Boneco Estranho", "porque": "É o último dos 10 interativos, num trecho opcional da fuga do Mike; é fácil passar direto.", "passos": [{"c": "CAP 9 · MIKE", "t": "Depois dos encontros com o Wendigo, na ala psiquiátrica, tranque a porta atrás de você (R2 e analógico esquerdo). Passe pelas portas duplas à direita da sala da esquerda, suba a escada e entre pelo buraco na parede à direita."}, {"c": "CAP 9 · MIKE", "t": "No corredor de fora há duas salas: na da esquerda fica o Totem da Morte 3 (opcional). Volte ao corredor, entre na outra sala, passe para a sala ao lado e saia noutro corredor."}, {"c": "CAP 9 · MIKE", "t": "Procure uma porta aberta à direita, entre e contorne a porta. O Boneco Estranho está no tabuleiro de xadrez, sobre a mesinha: pegue-o e o troféu abre na hora."}], "aviso": "É o interativo nº 10: se você já tiver os outros 9, pegá-lo também abre “Olha o brilho”. Mais detalhes na aba Colecionáveis, em Interativos.", "diverge": []},
+        {"n": 12, "cap": "CAPÍTULO 9", "janela": "Cap. 9 (minas, com a Ashley ou o Chris)", "desbloqueia": "Na hora, ao abrir o alçapão", "porque": "Uma única escolha numa cena só — e é o oposto do que a passagem de “Que vivam todos” exige.", "passos": [{"c": "CAP 9 · ASHLEY", "t": "No começo dos esgotos, escolha tranquilizar o Chris (“Reassure”). Se escolher “Inquire”, quem morre depois é o Chris, não a Ashley (veja a variante abaixo)."}, {"c": "CAP 9 · ASHLEY", "t": "Ao entrar nas minas, você ouve um barulho: escolha investigar a voz (“Investigate Voice”) em vez de voltar ao grupo."}, {"c": "CAP 9 · ASHLEY", "t": "Siga o caminho até o cruzamento e vire à direita para achar o alçapão."}, {"c": "CAP 9 · ASHLEY", "t": "Interaja com o alçapão para abri-lo — o troféu abre na hora."}, {"c": "VARIANTE · CHRIS", "t": "Para o Chris morrer: com a Ashley, escolha “Inquire”, investigue o barulho e abra o alçapão; depois, já como Chris, investigue o barulho de novo e abra o alçapão outra vez."}], "aviso": "Na passagem de “Que vivam todos”, faça o contrário: investigue a voz, mas passe pelo alçapão sem abrir (a Ashley morre se abrir). Uma análise diz “Ashley ou Chris”, conforme quem você controla nesse trecho.", "diverge": []},
+        {"n": 13, "cap": "PÓS-JOGO", "janela": "Prólogo, rejogado depois de zerar o jogo", "desbloqueia": "De volta à terapia com o Dr. Hill, no fim do Prólogo", "porque": "Só abre depois de zerar o jogo uma vez (“A cabana em Blackwood”) e exige refazer o Prólogo com escolhas diferentes das da primeira vez.", "passos": [{"c": "PÓS-JOGO", "t": "Termine o jogo uma vez (troféu “A cabana em Blackwood”). Depois, escolha o Prólogo na seleção de capítulo."}, {"c": "PRÓLOGO", "t": "Faça escolhas diferentes das da primeira vez. Pontos de escolha citados: “Wake Josh up” ou “Go help” (Acordar Josh ou Procurar os Outros); “Follow the noise” ou “Follow the steps” (Seguir Ruído ou Seguir Pegadas); “Let go” ou “Drop Hannah” (Soltar ou Largar Hannah). Pegue em cada um a opção que você não escolheu antes."}, {"c": "PRÓLOGO", "t": "Termine o Prólogo e volte à terapia com o Dr. Hill: o troféu abre ao voltar para o consultório."}], "aviso": "A diferença conta em relação à SUA primeira jogada. No mapa de Caminhos, a rota “Só os outros” inverte apenas o penhasco (Largar Hannah) e as respostas ao Dr. Hill; para seguir os exemplos acima, troque também “Acordar Josh” e “Seguir Ruído”.", "diverge": ["Onde está a diferença: uma análise fala das respostas ao Dr. Hill, outra da escolha no penhasco, e uma terceira dá como exemplos as três escolhas da própria cena. Na dúvida, mude todas."]}
       ];
 
       // ═══════════════════════════════════════════════
@@ -1524,6 +1573,38 @@
         '1952/1952-25': ['https://cdn.staticneo.com/ew/a/a8/UDR_-_377.jpg', 'https://cdn.staticneo.com/ew/4/44/UDR_-_378.jpg'],
         '1952/1952-26': ['https://cdn.staticneo.com/ew/0/09/UDR_-_381.jpg', 'https://cdn.staticneo.com/ew/e/eb/UDR_-_382.jpg', 'https://cdn.staticneo.com/ew/0/0f/UDR_-_384.jpg'],
         '1952/1952-27': ['https://cdn.staticneo.com/ew/0/0d/UDR_-_379.jpg', 'https://cdn.staticneo.com/ew/5/55/UDR_-_380.jpg'],
+        'HOMEM-MISTERIOSO/HM-01': ['https://cdn.staticneo.com/ew/9/98/UDR_-_17.jpg', 'https://cdn.staticneo.com/ew/4/49/UDR_-_18.jpg'],
+        'HOMEM-MISTERIOSO/HM-02': ['https://cdn.staticneo.com/ew/f/fc/UDR_-_40.jpg', 'https://cdn.staticneo.com/ew/4/4c/UDR_-_41.jpg'],
+        'HOMEM-MISTERIOSO/HM-03': ['https://cdn.staticneo.com/ew/5/58/UDR_-_49.jpg', 'https://cdn.staticneo.com/ew/3/3a/UDR_-_48.jpg'],
+        'HOMEM-MISTERIOSO/HM-04': ['https://cdn.staticneo.com/ew/6/61/UDR_-_38.jpg', 'https://cdn.staticneo.com/ew/f/f1/UDR_-_39.jpg'],
+        'HOMEM-MISTERIOSO/HM-05': ['https://cdn.staticneo.com/ew/c/cc/UDR_-_65.jpg', 'https://cdn.staticneo.com/ew/4/43/UDR_-_66.jpg'],
+        'HOMEM-MISTERIOSO/HM-06': ['https://cdn.staticneo.com/ew/2/25/UDR_-_67.jpg', 'https://cdn.staticneo.com/ew/1/15/UDR_-_68.jpg'],
+        'HOMEM-MISTERIOSO/HM-07': ['https://cdn.staticneo.com/ew/4/42/UDR_-_120.jpg', 'https://cdn.staticneo.com/ew/0/00/UDR_-_121.jpg'],
+        'HOMEM-MISTERIOSO/HM-08': ['https://cdn.staticneo.com/ew/9/9d/UDR_-_73.jpg', 'https://cdn.staticneo.com/ew/e/eb/UDR_-_74.jpg'],
+        'HOMEM-MISTERIOSO/HM-09': ['https://cdn.staticneo.com/ew/0/00/UDR_-_132.jpg', 'https://cdn.staticneo.com/ew/3/3a/UDR_-_133.jpg', 'https://cdn.staticneo.com/ew/9/9b/UDR_-_134.jpg'],
+        'HOMEM-MISTERIOSO/HM-10': ['https://cdn.staticneo.com/ew/c/c1/UDR_-_130.jpg', 'https://cdn.staticneo.com/ew/5/5f/UDR_-_131.jpg'],
+        'HOMEM-MISTERIOSO/HM-11': ['https://cdn.staticneo.com/ew/5/5a/UDR_-_136.jpg', 'https://cdn.staticneo.com/ew/6/6e/UDR_-_137.jpg'],
+        'HOMEM-MISTERIOSO/HM-12': ['https://cdn.staticneo.com/ew/0/0f/UDR_-_202.jpg', 'https://cdn.staticneo.com/ew/c/c0/UDR_-_203.jpg'],
+        'HOMEM-MISTERIOSO/HM-13': ['https://cdn.staticneo.com/ew/f/ff/UDR_-_200.jpg', 'https://cdn.staticneo.com/ew/0/02/UDR_-_201.jpg'],
+        'HOMEM-MISTERIOSO/HM-14': ['https://cdn.staticneo.com/ew/c/ce/UDR_-_222.jpg', 'https://cdn.staticneo.com/ew/c/c0/UDR_-_223.jpg', 'https://cdn.staticneo.com/ew/e/ec/UDR_-_224.jpg'],
+        'HOMEM-MISTERIOSO/HM-15': ['https://cdn.staticneo.com/ew/7/7a/UDR_-_159.jpg', 'https://cdn.staticneo.com/ew/3/3c/UDR_-_160.jpg'],
+        'HOMEM-MISTERIOSO/HM-16': ['https://cdn.staticneo.com/ew/4/4e/UDR_-_211.jpg', 'https://cdn.staticneo.com/ew/b/b0/UDR_-_212.jpg'],
+        'HOMEM-MISTERIOSO/HM-17': ['https://cdn.staticneo.com/ew/4/43/UDR_-_265.jpg', 'https://cdn.staticneo.com/ew/5/5a/UDR_-_267.jpg', 'https://cdn.staticneo.com/ew/a/aa/UDR_-_266.jpg'],
+        'HOMEM-MISTERIOSO/HM-18': ['https://cdn.staticneo.com/ew/c/ce/UDR_-_271.jpg', 'https://cdn.staticneo.com/ew/9/98/UDR_-_272.jpg'],
+        'HOMEM-MISTERIOSO/HM-19': ['https://cdn.staticneo.com/ew/2/2f/UDR_-_262.jpg', 'https://cdn.staticneo.com/ew/0/06/UDR_-_263.jpg'],
+        'HOMEM-MISTERIOSO/HM-20': ['https://cdn.staticneo.com/ew/2/2a/UDR_-_274.jpg', 'https://cdn.staticneo.com/ew/4/44/UDR_-_275.jpg'],
+        'HOMEM-MISTERIOSO/HM-21': ['https://cdn.staticneo.com/ew/3/3e/UDR_-_278.jpg', 'https://cdn.staticneo.com/ew/0/02/UDR_-_279.jpg'],
+        'HOMEM-MISTERIOSO/HM-22': ['https://cdn.staticneo.com/ew/3/31/UDR_-_280.jpg', 'https://cdn.staticneo.com/ew/6/6f/UDR_-_281.jpg'],
+        'HOMEM-MISTERIOSO/HM-23': ['https://cdn.staticneo.com/ew/d/d2/UDR_-_276.jpg', 'https://cdn.staticneo.com/ew/5/52/UDR_-_277.jpg'],
+        'HOMEM-MISTERIOSO/HM-24': ['https://cdn.staticneo.com/ew/d/d9/UDR_-_306.jpg', 'https://cdn.staticneo.com/ew/8/86/UDR_-_307.jpg'],
+        'HOMEM-MISTERIOSO/HM-25': ['https://cdn.staticneo.com/ew/4/45/UDR_-_308.jpg', 'https://cdn.staticneo.com/ew/f/f8/UDR_-_310.jpg'],
+        'HOMEM-MISTERIOSO/HM-26': ['https://cdn.staticneo.com/ew/f/f3/UDR_-_292.jpg', 'https://cdn.staticneo.com/ew/7/7d/UDR_-_293.jpg'],
+        'HOMEM-MISTERIOSO/HM-27': ['https://cdn.staticneo.com/ew/c/ca/UDR_-_296.jpg', 'https://cdn.staticneo.com/ew/4/45/UDR_-_297.jpg'],
+        'HOMEM-MISTERIOSO/HM-28': ['https://cdn.staticneo.com/ew/f/f4/UDR_-_298.jpg', 'https://cdn.staticneo.com/ew/a/ad/UDR_-_299.jpg'],
+        'HOMEM-MISTERIOSO/HM-29': ['https://cdn.staticneo.com/ew/4/4d/UDR_-_303.jpg', 'https://cdn.staticneo.com/ew/9/94/UDR_-_304.jpg', 'https://cdn.staticneo.com/ew/e/ec/UDR_-_305.jpg'],
+        'HOMEM-MISTERIOSO/HM-30': ['https://cdn.staticneo.com/ew/f/f8/UDR_-_294.jpg', 'https://cdn.staticneo.com/ew/8/8d/UDR_-_295.jpg'],
+        'HOMEM-MISTERIOSO/HM-31': ['https://cdn.staticneo.com/ew/3/35/UDR_-_100.jpg', 'https://cdn.staticneo.com/ew/2/2c/UDR_-_101.jpg'],
+        'HOMEM-MISTERIOSO/HM-32': ['https://cdn.staticneo.com/ew/5/59/UDR_-_88.jpg', 'https://cdn.staticneo.com/ew/a/ad/UDR_-_89.jpg'],
       };
       function imgSlot(sub, nome) {
         const src = imgCaminho(sub, nome);
@@ -10953,6 +11034,14 @@
       /* ─── 5.3 Dados normalizados ─────────────────────────────── */
       const trophyMap = new Map(CM_TROFEUS.map((t) => [String(t.id), t]));
 
+      /* Troféus ganhos em cada rota (ids de CM_TROFEUS). A platina vem depois de todos os outros.
+         "proprios" = os que só essa rota dá; "repete" = os que ela também pega de passagem (já vêm das outras). */
+      const CM_ROTAS = [
+        { nome: "TODOS VIVEM", trofeus: ["prologo", "cabana", "anfitriao", "lobo", "vivam", "josh", "gemeas", "olhos", "descida", "decepcao", "sanatorio", "blackwood", "psicopata_liga", "americano", "inferno", "selfie", "doeu", "panico", "globo", "brilho", "agouro"] },
+        { nome: "TODOS MORREM", trofeus: ["prologo", "cabana", "anfitriao", "lobo", "fim", "psicopata", "ash", "alcapao", "respira", "olhos", "descida", "decepcao", "sanatorio", "blackwood", "psicopata_liga", "americano", "inferno", "selfie", "panico", "globo", "brilho", "agouro"] },
+        { nome: "SÓ OS OUTROS", soProprios: true, trofeus: ["prologo", "cabana", "anfitriao", "lobo", "ash", "outros", "alcapao", "premonicao", "olhos", "descida", "decepcao", "sanatorio", "blackwood", "psicopata_liga", "americano", "inferno", "selfie", "panico", "globo", "brilho", "agouro"] }
+      ];
+
       function normalizeType(type) {
         return type === "asylum" ? "alt" : type || "";   // "asylum" = nome antigo de "alt"
       }
@@ -11792,6 +11881,88 @@
         });
       }
 
+      /* ─── 5.13b Tela cheia do mapa (botão "AMPLIAR") ─────────── */
+      // O mapa sai do painel (que isola o layout) e vai para o <body> enquanto está ampliado;
+      // ao fechar, volta exatamente para o mesmo lugar. Esc também fecha.
+      function setupFullscreen() {
+        const app = document.getElementById("cm-app");
+        const btn = document.getElementById("cm-full");
+        if (!app || !btn) return;
+        let marcador = null;
+        const aberto = () => app.classList.contains("cm-full");
+
+        function trocar(abrir) {
+          const ws = dom.workspace;
+          const sl = ws.scrollLeft, st = ws.scrollTop;
+          if (abrir) {
+            marcador = document.createComment("cm-app");
+            app.parentNode.insertBefore(marcador, app);
+            document.body.appendChild(app);
+          } else if (marcador && marcador.parentNode) {
+            marcador.parentNode.insertBefore(app, marcador);
+            marcador.parentNode.removeChild(marcador);
+            marcador = null;
+          }
+          app.classList.toggle("cm-full", abrir);
+          document.documentElement.classList.toggle("cm-lock", abrir);
+          btn.textContent = abrir ? "✕ FECHAR" : "⤢ AMPLIAR";
+          btn.setAttribute("aria-label", abrir ? "Fechar a tela cheia do mapa" : "Ampliar o mapa em tela cheia");
+          ws.scrollLeft = sl; ws.scrollTop = st;
+          redrawSoon();
+        }
+
+        btn.addEventListener("click", function () { trocar(!aberto()); });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && aberto()) trocar(false);
+        });
+      }
+
+      /* ─── 5.13c Troféus por rota (blocos expansíveis abaixo do mapa) ─ */
+      function renderRotas() {
+        const host = document.getElementById("cm-rotas");
+        if (!host) return;
+        host.innerHTML = "";
+        host.appendChild(h("h3", "cm-rotas-t", "TROFÉUS POR ROTA"));
+        host.appendChild(h("p", "cm-rotas-n", "Toque em uma rota para ver quais troféus ela dá. A platina vem depois de todos os outros. Troféus de colecionáveis e de ação avulsa (Um mau agouro?, Você abriu os olhos deles, A história das duas irmãs, A descida fatídica, Olha o brilho e Festival de solidão) também dependem de você coletar ou fazer o item, não só da rota."));
+
+        // quantas rotas dão cada troféu (para marcar os que são só de uma rota)
+        const usos = {};
+        CM_ROTAS.forEach((r) => r.trofeus.forEach((id) => { usos[id] = (usos[id] || 0) + 1; }));
+
+        CM_ROTAS.forEach((rota) => {
+          const lista = rota.trofeus.map((id) => trophyMap.get(id)).filter(Boolean);
+          const proprios = lista.filter((t) => usos[t.id] === 1);
+          const mostrados = rota.soProprios ? proprios : lista;
+
+          const det = h("details", "cm-rota");
+          const sum = h("summary");
+          sum.appendChild(h("span", "cm-rota-nome", rota.nome));
+          sum.appendChild(h("span", "cm-rota-n", mostrados.length + (mostrados.length === 1 ? " troféu" : " troféus") + (rota.soProprios ? " só desta rota" : "")));
+          det.appendChild(sum);
+
+          const body = h("div", "cm-rota-body");
+          const grid = h("div", "cm-rota-grid");
+          mostrados.forEach((t) => {
+            const card = buildTrophy(t, { compact: true });
+            if (!rota.soProprios && usos[t.id] === 1) {
+              const b = h("span", "cm-t-excl", "SÓ NESTA ROTA");
+              const badges = card.querySelector(".cm-t-badges");
+              if (badges) badges.appendChild(b);
+            }
+            grid.appendChild(card);
+          });
+          body.appendChild(grid);
+
+          if (rota.soProprios) {
+            const repetidos = lista.filter((t) => usos[t.id] > 1);
+            body.appendChild(h("div", "cm-rota-sub", "DE PASSAGEM, ESTA ROTA TAMBÉM REPETE (" + repetidos.length + ") — JÁ VÊM DAS ROTAS 1 E 2"));
+            body.appendChild(h("p", "cm-rota-rep", repetidos.map((t) => t.nome).join(" · ")));
+          }
+          det.appendChild(body);
+          host.appendChild(det);
+        });
+      }
+
       /* ─── 5.14 Validação dos dados (aviso no console) ────────── */
       function validateData() {
         const problems = [];
@@ -11901,6 +12072,8 @@
         setupWheelZoom();
         setupPinchZoom();
         setupDragPan();
+        setupFullscreen();
+        renderRotas();
 
         validateData();
 
